@@ -4,3 +4,6 @@
 *.olean
 .DS_Store
 /scratch
+
+/paper/*.pdf
+/paper/*.log

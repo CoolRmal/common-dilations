@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A common set of dilations for invariant measures"
+  description: >-
+    For every 0 < ε < 1 there is a set C of positive integers with a natural
+    density and at least (1 − ε)M elements in each interval [1,M]. If μ is
+    a nonatomic probability measure on the circle invariant under multiplication
+    by some integer p ≥ 2, its images under x ↦ cx converge weakly to Haar
+    probability measure as c tends to infinity in C. The same C works for
+    all p and all such measures. This gives a negative answer to Question 5.5 of Badea and
+    Grivaux. No set of density one works even for a single fixed p ≥ 2.
+  authors: ["Yongxi Lin"]
+  responsible_maintainers: ["Yongxi Lin"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "A common set of dilations for invariant measures (7 December 2026)"
+    type: "original-proof"
+    location: "paper/common-dilations.tex, Theorem 1"
+    relationship: "other"
+    note: >-
+      The project presents the common dilation theorem and its density-one
+      obstruction. The statements originate in an unpublished draft prepared
+      with ChatGPT at the maintainer's direction. The revised proof is included in the repository. Priority has not been established.
+    author_endorsement: "n/a"
+  - title: "Around Furstenberg's times p, times q conjecture: times p-invariant measures with some large Fourier coefficients"
+    authors: ["Cătălin Badea", "Sophie Grivaux"]
+    id: "Discrete Analysis 2024:10, doi:10.19086/da.124611"
+    type: "paper"
+    relationship: "background"
+    location: "Question 5.5"
+    note: >-
+      The authors ask whether, for every strictly increasing sequence of
+      integers, failure of convergence to Haar measure is a residual
+      phenomenon for nonatomic p-invariant probability measures. For the increasing
+      enumeration of C there are no such failures.
+    author_endorsement: "n/a"
+
+classification:
+  arxiv: ["math.DS", "math.CA"]
+  msc2020: ["37A05", "42A38"]
+
+status:
+  scope: >-
+    The two targets concern weak convergence of individual dilates, tested
+    against continuous complex-valued functions on the circle. The first
+    gives a single set C, with a natural density and a bound for every
+    initial interval. The second gives, for each fixed p ≥ 2 and each set
+    of density one, a nonatomic p-invariant probability measure for which
+    convergence fails. The rate of convergence may depend on the measure.
+    The implication for Question 5.5 is an informal consequence. The targets
+    do not address Question 5.6 on Cesàro averages or prescribe C in advance.
+  main_results:
+    - declaration: "CommonDilations.common_dilations"
+      file: "CommonDilations/Main.lean"
+      comparator_config: "comparator.json"
+    - declaration: "CommonDilations.density_one_impossible"
+      file: "CommonDilations/Main.lean"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "other"
+      models: ["ChatGPT (OpenAI)"]
+      tool_setup: "ChatGPT developed the initial informal argument at the maintainer's direction."
+    - method: "agent"
+      models: ["OpenAI Codex"]
+      framework: "Codex"
+      tool_setup: >-
+        Codex agents revised the mathematical argument, wrote the Lean 4
+        proofs with Mathlib, and checked the code locally. The maintainer
+        requested the formalization and its submission.
+  notes: "The contribution is primarily AI-generated."
+
+fidelity:
+  divergences: >-
+    The initial draft used separate entropy cases and conditional
+    resampling. The revised manuscript and Lean development use one universal distribution of
+    weights on finite words and estimates the total weight of failed tests.
+    It treats the density-one obstruction by a Baire category argument in a
+    closed family of invariant measures and requires only one counterexample
+    for each given set of density one.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex"]
+  notes: >-
+    No part of this contribution has been checked and understood by a human.
+    The two statements build locally, use only the three standard Lean axioms,
+    and passed the preliminary local Comparator run in Lean, con-ron and NanoDa.

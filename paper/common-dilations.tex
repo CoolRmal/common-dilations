@@ -1,0 +1,318 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A common set of dilations for invariant measures}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A common set of dilations for invariant measures}
+\end{center}
+\begin{abstract}
+For every $\varepsilon>0$, a single set of integers of natural density at least
+$1-\varepsilon$ dilates every nonatomic circle probability invariant under
+some integer multiplication $p\ge2$ to Haar measure in the weak-star limit.
+This answers Question 5.5 of Badea and Grivaux negatively. Density one
+is impossible even for a fixed $p$.
+\end{abstract}
+
+Write $\T=\mathbb R/\Z$, $T_c x=cx\bmod 1$, and let $\lambda$ denote Haar
+probability on $\T$. Write $\mathcal P_p$ for the $T_p$-invariant Borel
+probabilities, with the weak-star topology, and $\N=\{1,2,\ldots\}$.
+
+\begin{theorem}\label{main}
+For every $0<\eps<1$ there is a set $C\subseteq\N$ with natural density and
+\[
+  \#(C\cap[1,M])\ge(1-\eps)M\qquad(M\in\N)
+\]
+such that for every integer $p\ge2$ and every nonatomic $\mu\in\mathcal P_p$,
+\[
+                (T_c)_*\mu\longrightarrow\lambda
+                \qquad(c\to\infty,\ c\in C).
+\]
+For any fixed $p\ge2$, no set of natural density one has this property.
+\end{theorem}
+
+Badea and Grivaux \cite[Question 5.5, p.~28]{BG} ask whether, for every
+strictly increasing sequence of integers, the nonatomic laws in $\mathcal P_p$
+for which convergence fails form a residual subset of $\mathcal P_p$.
+For the increasing enumeration of $C$ this set is empty, whereas $\mathcal P_p$
+is a nonempty compact metric space, being weak-star closed in the probabilities
+on $\T$. The theorem makes no assertion for prescribed sequences such as $(q^n)$.
+
+\paragraph{Idea.}
+Under a $T_p$-invariant law the base-$p$ digits are stationary. This lets us assign
+weights to finite words \emph{before} knowing the law. We allow a dilation to
+fail on many words, provided their total weight is exponentially small.
+The following form of universal coding converts that weight bound into a
+probability bound for each stationary law. We give an elementary proof in
+Section~\ref{coding}.
+
+\begin{lemma}[Universal weights]\label{univ}
+For each finite nonempty alphabet $A$ there are positive weights $\rho_n(w)$,
+$w\in A^n$, with $\sum_w\rho_n(w)\le1$, such that for every stationary process
+on $A$ with prefix laws $P_n$ and every $\eta>0$, almost surely
+\begin{equation}\label{weighted}
+ P_n(X_1\cdots X_n)\le e^{\eta n}\rho_n(X_1\cdots X_n)
+ \quad\text{for all sufficiently large }n.
+\end{equation}
+\end{lemma}
+
+To see what this buys us, suppose a collection of words of length $n$ has
+total weight at most $e^{-2\eta n}$. The probability that \eqref{weighted}
+holds at $n$ and the observed word belongs to this collection is at most
+$e^{-\eta n}$. The key point is that the same event works for every such
+collection. Thus we may choose different exceptional words for each dilation.
+
+\clearpage
+\section{Choosing the dilations}
+
+Fix $p\ge2$, $h\in\Z\setminus\{0\}$ and $\delta=1/m$ with $m\in\N$.
+Put $e(x)=\exp(2\pi i x)$ and $A_L(y)=L^{-1}\sum_{i=0}^{L-1}e(hp^i y)$.
+
+\begin{lemma}\label{grid}
+For $a/q$ in lowest terms and $L\ge1$ with $|h|p^L<q$,
+\[
+ \frac1q\#\{0\le c<q: |A_L(ca/q)|>\delta\}
+       \le 4\exp(-L\delta^2/16).
+\]
+\end{lemma}
+\begin{proof}
+Take $c$ uniform modulo $q$ and put $Y_i=\operatorname{Re}(u e(hp^i ca/q))$,
+where $u\in\{1,-1,\mathrm i,-\mathrm i\}$. For $0<t\le1$,
+$e^{tY_i}\le1+tY_i+t^2$ by the exponential series. Thus
+\[
+ \E\exp\Big(t\sum_{i<L}Y_i\Big)
+ \le \E\prod_{i<L}(1+t^2+tY_i)=(1+t^2)^L\le e^{Lt^2}.
+\]
+Indeed, every nonconstant term in the product expansion has frequency
+$ha\sum_{i<L}\sigma_i p^i$ with $\sigma_i\in\{-1,0,1\}$ not all zero.
+The largest selected power exceeds the sum of its predecessors, so
+$0<|h\sum_i\sigma_i p^i|<q$. Coprimality gives zero average.
+If $|A_L|>\delta$, some choice of $u$ gives $\sum_i Y_i>L\delta/2$.
+Apply Markov's inequality with $t=\delta/4$ and sum over the four choices.
+\end{proof}
+
+At scale $j\ge2$ put $Q=p^j$, $L=\lfloor j/2\rfloor$, and
+$\gamma=\delta^2/128$. Take $j$ large enough that $|h|p^L<Q$.
+For each word $w$ of length $2j$ in $\{0,\ldots,p-1\}$ put
+$z_w=\sum_{i=1}^{2j}w_i p^{-i}$. Call $w$ \emph{bad for $c$} at this scale
+if some reduced rational $a/q$ on $\T$ satisfies
+\begin{equation}\label{test}
+ Q\le q<pQ,\qquad q\le c,\qquad
+ \dist(a/q,z_w)\le 2Q^{-2},\qquad |A_L(ca/q)|>\delta.
+\end{equation}
+There are at most $4p^2+1$ candidate rationals for $w$, since their mutual
+distances are at least $(pQ)^{-2}$. For each candidate, the condition
+$q\le c$ ensures that every bad residue occurs at most $\lfloor M/q\rfloor$
+times in $[1,M]$. Thus Lemma~\ref{grid} bounds the fraction of $c$ in
+\emph{any} prefix for which $w$ is bad by
+$4(4p^2+1)e^{-L\delta^2/16}$.
+
+Now exclude $c$ at scale $j$ only if
+\begin{equation}\label{exclude}
+                  \sum_{w\ \mathrm{bad\ for}\ c}\rho_{2j}(w)>e^{-\gamma j}.
+\end{equation}
+Averaging this sum over $1\le c\le M$ and using $\sum_w\rho_{2j}(w)\le1$
+bounds the excluded fraction by
+\[
+ 4(4p^2+1)e^{\gamma j-L\delta^2/16}
+    \le 4(4p^2+1)e^{-\gamma j},
+\]
+since $L\ge j/4$. The excluded set is eventually periodic, as it is determined
+by finitely many residue tests after all their starting points.
+
+Enumerate the triples $(p,h,m)$ by $s\ge1$. For each, start the exclusions
+\eqref{exclude} at a scale $J_s$ so large that the bounds sum to
+at most $\eps 2^{-s}$. Let $C$ be the set of survivors. The prefix estimate
+in Theorem~\ref{main} follows by addition. Finite unions of the excluded sets
+have natural densities by eventual periodicity. The sum of the omitted bounds
+tends to zero uniformly over all prefixes as we exhaust the countable family,
+so the upper and lower densities of $C$ agree.
+
+\clearpage
+\section{From words to Fourier coefficients}
+
+Fix a triple and a nonatomic $\mu\in\mathcal P_p$. Use ordinary base-$p$
+digits on $[0,1)$, choosing the terminating expansion when available.
+The shift of digits represents $T_p$, so their law is stationary.
+Write $w_n(x)$ for the initial word of length $n$ and $P_n$ for its law.
+
+\paragraph{Why the exceptional words cost little.}
+Let $G_J$ be the set where \eqref{weighted} holds with $\eta=\gamma/4$
+for all $n=2j$, $j\ge J$. By Lemma~\ref{univ}, $\mu(G_J)\to1$.
+For $J\ge J_s$ and every $c\in C$, the measure of points in $G_J$ whose
+word $w_{2j}(x)$ is bad for $c$ at some $j\ge J$ is at most
+\begin{equation}\label{exception}
+ \sum_{j\ge J}e^{2j\eta}\sum_{w\ \mathrm{bad\ for}\ c}\rho_{2j}(w)
+ \ \le\ \sum_{j\ge J}e^{-\gamma j/2}.
+\end{equation}
+In particular the scale may depend on both $x$ and $c$.
+
+\paragraph{Finding a short good block.}
+Fix $u>\delta$. Let $B_c$ consist of points $x$ for which no
+$1\le L\le D_c:=1+\lfloor\log_p c\rfloor$ gives $|A_L(cx)|\le u$.
+Take $J\ge J_s$ large enough that $2\pi |h|p^{-J/2}\le u-\delta$.
+By Dirichlet approximation there is a reduced $a/q$ with $1\le q\le c$
+and $\dist(x,a/q)\le1/(qc)$. Indeed two of $0,x,\ldots,cx$ lie in
+the same one of $c$ equal half-open intervals. If $q<p^J$, then $x$
+lies within $1/c$ of the finite set $F_J$ of such rationals.
+
+Otherwise choose $j\ge J$ with $p^j\le q<p^{j+1}$. The word $w=w_{2j}(x)$
+satisfies $\dist(x,z_w)\le p^{-2j}$, and $1/(qc)\le p^{-2j}$.
+Thus the first three conditions in \eqref{test} hold. Unless $w$ is bad,
+with $L=\lfloor j/2\rfloor\le D_c$ we have
+\[
+ |A_L(cx)|\le |A_L(ca/q)|+2\pi |h|p^L/q
+                \le\delta+2\pi|h|p^{-j/2}\le u .
+\]
+Together with \eqref{exception} this proves
+\[
+ \mu(B_c)\le \mu(G_J^c)+\sum_{j\ge J}e^{-\gamma j/2}
+             +\mu\{x:\dist(x,F_J)\le1/c\}.
+\]
+For fixed $J$ the last term tends to zero by nonatomicity. Then letting
+$J\to\infty$ gives $\mu(B_c)\to0$ along $C$.
+
+\paragraph{Using blocks of different lengths.}
+Scan the first $R$ terms of the orbit of $x$ under $T_p$. At each unused
+starting point outside $B_c$, take a whole good block. At a point in
+$B_c$, take a single term. Stop if the next block would overrun the end.
+The remainder has length at most $D_c$, so
+\[
+ \left|\sum_{i<R}e(hc T_p^i x)\right|
+ \le uR+\sum_{i<R}\ind_{B_c}(T_p^i x)+D_c .
+\]
+Integrate, divide by $R$ and send $R\to\infty$ with $c$ fixed.
+Invariance gives $|\widehat\mu(hc)|\le u+\mu(B_c)$, where
+$\widehat\mu(k)=\int e(kx)\,d\mu(x)$. Let $c\to\infty$ along $C$,
+then $u\downarrow\delta$ and $m\to\infty$. This proves Fourier decay for
+every $h\ne0$. Uniform approximation by trigonometric polynomials now gives
+the asserted weak-star convergence.
+
+\clearpage
+\section{Proof of the universal weights lemma}\label{coding}
+
+We give the finite coding argument to include nonergodic laws directly.
+For background on universal codes see \cite{RA}. All logarithms are natural.
+A code on a finite set is a positive weight function $Q$ of total mass at
+most one. For any law $P$, Gibbs' inequality gives
+\begin{equation}\label{gibbs}
+ \E_P\log Q\le -H(P),\qquad H(P)=-\sum_{w:P(w)>0}P(w)\log P(w).
+\end{equation}
+Indeed, average $\log(Q/P)\le Q/P-1$ on the support of $P$.
+
+\paragraph{The universal choice.}
+For each $b\ge1$ and each code $q$ with rational values on $A^b$, give a word
+of length $n$, with $r=\lfloor n/b\rfloor$ successive complete blocks
+$Y_1,\ldots,Y_r$, weight $|A|^{-b}\prod_{i=1}^r q(Y_i)$. This has total
+mass at most one since there are at most $|A|^b$ endings. Take a mixture
+$\rho_n$ over this countable list with fixed strictly positive coefficients
+summing to one. For each $(b,q)$ there is a constant $D>0$ independent of $n$
+with $\rho_n\ge D\prod_{i=1}^r q(Y_i)$.
+
+\paragraph{Why the mixture works.}
+Fix a stationary law $P$, $\eta>0$, and an arbitrary $\xi>0$. Write
+$h_*=\inf_{n\ge1} H(P_n)/n$. Choose $b$ and a rational code $q$ so that
+\[
+         \ell:=-\E\log q(Y_1)\le b(h_*+\xi).
+\]
+Indeed, choose $H(P_b)/b<h_*+\xi/2$ and approximate $P_b$ by a positive
+rational code with $q(w)\ge e^{-b\xi/2}P_b(w)$, using the spare total mass.
+The block sequence $Y_i$ is stationary. Denote its $r$-block law by $P'_r$,
+so $H(P'_r)=H(P_{rb})\ge rbh_*$. Put $\tau=\eta b/4$.
+If \eqref{weighted} fails for arbitrarily large $n$, then for infinitely
+many $r$,
+\begin{equation}\label{cheap}
+       P'_r(Y_1\cdots Y_r)\ge e^{2\tau r}\prod_{i=1}^r q(Y_i).
+\end{equation}
+Indeed, deleting an incomplete ending can only increase the prefix
+probability, and $D e^{\eta n}\ge e^{2\tau r}$ eventually.
+
+To bound this event, fix $\sigma>0$ and choose $N$ with
+$e^{-\sigma}+\sum_{r\ge N}e^{-\tau r}\le1$.
+Give strings of $R$ blocks a new code by summing over all their parsings.
+A single block $y$ may be given weight $e^{-\sigma}q(y)$, and a piece
+$y_1\cdots y_r$ of length $r\ge N$ may be given weight
+$e^{-\tau r}P'_r(y_1\cdots y_r)$. Multiply the weights of consecutive
+pieces. The resulting code $Q_R$ is positive because single blocks are
+always available. Its total mass is at most one by induction on $R$,
+grouping the parsings by the first piece and taking the empty weight to be one.
+
+Let $E_M$ be the event that \eqref{cheap} holds for some $N\le r\le M$.
+Scan a string from the left, taking such a piece whenever available, and
+a single block otherwise. Use singles for the final at most $M$ blocks.
+A chosen piece of length $r$ gains at least $\tau r$ in log weight over the
+product of the $q$'s, enough to pay $\tau$ for every occurrence of $E_M$
+starting inside it. Singles cost $\sigma$ each. Writing $S$ for the block
+shift gives
+\[
+ \log Q_R(Y_1\cdots Y_R)\ge \sum_{i=1}^R\log q(Y_i)
+       +\tau\sum_{i=0}^{R-1}\ind_{E_M}(S^iY)-\sigma R-\tau M .
+\]
+By stationarity and \eqref{gibbs}, the expectation lies between
+$-R\ell+\tau R\Prob(E_M)-\sigma R-\tau M$ and $-Rbh_*$.
+Letting $R\to\infty$ and then $M\to\infty$ shows that the probability of
+infinitely many occurrences of \eqref{cheap} at the origin is at most
+$(b\xi+\sigma)/\tau$. Let $\sigma\downarrow0$. The original failure event
+has probability at most $4\xi/\eta$ for every $\xi>0$, proving Lemma~\ref{univ}.
+
+\clearpage
+\section{Why density one is impossible}
+
+Suppose $C$ has density one and fix $p$. Let $K$ be the weak-star closure of
+the $T_p$-invariant laws supported on finite rational grids. This is a
+compact metric space of invariant laws containing $\delta_0$. Each grid
+law $\nu$ returns exactly under every $T_c$ with $c\equiv1\bmod q$ for
+some $q\ge1$. Infinitely many such $c$ belong to $C$, since omitting the
+tail of an arithmetic progression would contradict density one.
+Consequently for every $r\ge1$ the relatively open set
+\[
+  \{\nu\in K:|\widehat\nu(1)|<3/4\}
+  \ \cup\!
+  \bigcup_{\substack{c\in C\\c\ge r}}\{\nu\in K:|\widehat\nu(c)|>1/2\}
+\]
+contains the grid laws and is dense in $K$.
+
+The condition $\sup_x\nu\{x\}<1/r$ is also open and dense in $K$.
+For openness, if atoms of mass at least $1/r$ persist along a convergent
+sequence, take a convergent subsequence of their locations and apply the
+closed-set bound to shrinking closed balls about the limit.
+For density, convolve any grid law with
+\[
+           \sigma_n=\frac1n\sum_{i=0}^{n-1}
+                    \delta_{p^i/(p^n-1)},\qquad n\ge2.
+\]
+These are invariant grid laws since $T_p$ cycles their $n$ distinct points.
+They tend to $\delta_0$ since the mean distance to zero is at most
+$1/(n(p-1))$. The convolutions are again invariant grid laws, with each
+atom of mass at most $1/n$, and converge to the original law.
+
+By Baire's theorem all the preceding open dense conditions hold simultaneously
+at some $\nu$ in the nonempty open set $|\widehat\nu(1)|>3/4$ containing
+$\delta_0$. This $\nu$ is nonatomic and $|\widehat\nu(c)|>1/2$ for arbitrarily
+large $c\in C$, which rules out convergence to $\lambda$.
+
+\begin{thebibliography}{2}
+\bibitem{BG} C.~Badea and S.~Grivaux,
+\emph{Around Furstenberg's times $p$, times $q$ conjecture: times $p$-invariant
+measures with some large Fourier coefficients},
+Discrete Analysis 2024:10, 31 pp.
+\href{https://doi.org/10.19086/da.124611}{doi:10.19086/da.124611}.
+\bibitem{RA} B.~Ryabko and J.~Astola,
+\emph{Universal codes as a basis for time series testing},
+Statistical Methodology \textbf{3} (2006), 375--397.
+\href{https://doi.org/10.1016/j.stamet.2005.10.004}{doi:10.1016/j.stamet.2005.10.004}.
+\end{thebibliography}
+\end{document}
