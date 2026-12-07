@@ -1,0 +1,6 @@
+/.lake
+/references
+/logs
+*.olean
+.DS_Store
+/scratch
